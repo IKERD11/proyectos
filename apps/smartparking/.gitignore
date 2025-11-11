@@ -1,0 +1,41 @@
+# Ignora node_modules
+node_modules/
+
+# Ignora archivos de Expo
+.expo/
+.expo-shared/
+
+# Ignora archivos de build
+dist/
+build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Ignora archivos de debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Ignora archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Ignora archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignora variables de entorno
+.env
+.env.local
+.env.production
+
+# Ignora logs
+*.log
+logs/
