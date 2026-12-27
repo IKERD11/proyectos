@@ -1,3 +1,5 @@
+[← Todos los proyectos](../../../README.md)
+
 # 🎓 Proyecto Integrador - Unidad 1: Desarrollo de Interfaces de Usuario
 
 <div align="center">
@@ -165,7 +167,8 @@ Este método funciona como el "listener" (oyente) disparador asociado al clic de
 
 1. **Clonar el Repositorio**:
    ```bash
-   git clone https://github.com/IKERD11/U1-PROYECTO-INTEGRADOR.git
+   git clone https://github.com/IKERD11/proyectos.git
+   cd proyectos/escuela/topicos/proyecto-unidad-1
    ```
 2. **Instalar Dependencias**:
    ```bash

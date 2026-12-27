@@ -1,3 +1,5 @@
+[← Todos los proyectos](../../README.md)
+
 # 🚗 SmartParking - Aplicación Inteligente de Estacionamiento
 
 ## 📱 Prototipo de App Móvil (iOS/Android)
@@ -145,7 +147,7 @@ npm --version
 Navega a la carpeta del proyecto:
 
 ```powershell
-cd "c:\Users\ikdop\OneDrive\Desktop\Hackaton\SmartParking"
+cd proyectos/apps/smartparking
 ```
 
 Instala las dependencias:

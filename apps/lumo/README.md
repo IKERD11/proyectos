@@ -1,3 +1,5 @@
+[← Todos los proyectos](../../README.md)
+
 # Lumo
 
 App para pagar los servicios de la casa: luz, agua, gas, internet, predio, celular y TV. Muestra qué vence, cuánto se consume cada día y cuánto se gasta al mes. Funciona en el navegador y como app de Android.

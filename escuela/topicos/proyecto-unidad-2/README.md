@@ -1,3 +1,5 @@
+[← Todos los proyectos](../../../README.md)
+
 # Catálogo de Productos TechStore 🛒
 
 Este proyecto es una aplicación interactiva desarrollada en Python utilizando el moderno framework **Flet**. La aplicación simula una tienda en línea (TechStore) donde los usuarios pueden visualizar productos, agregarlos a un carrito de compras y marcarlos como favoritos.

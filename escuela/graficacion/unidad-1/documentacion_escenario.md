@@ -183,12 +183,12 @@ A continuación, se exhiben las imágenes generadas por el script:
 ### Vista Superior
 Esta imagen ilustra la disposición estructural desde el cenit. Notará el piso completo en forma circular, la diferenciación del radio de la pared interna (derecha) versus la externa (izquierda), el giro perfecto a 180° y cómo se asoman las columnas naranjas interpoladas mediante escalamiento Z de la pared céntrica.
 
-![Vista Superior](vista_superior.png)
+![Vista Superior](../proyecto-unidad-1/vista_superior.png)
 
 ### Vista de Cámara (Recorrido Interno)
 Visualiza el escenario desde los ojos del espectador animado. Destaca la perspectiva cónica que muestra la luz y la sombra en el pasillo interior, guiando el ojo a seguir la curvatura flanqueada por las estructuras repetitivas con saltos estéticos.
 
-![Vista de Cámara](vista_camara.png)
+![Vista de Cámara](../proyecto-unidad-1/vista_camara.png)
 
 > **Importante:** Para que estas imágenes sean visibles correctamente localmente dentro del archivo Markdown, deberás guardar las fotos que enviaste con los nombres `vista_superior.png` y `vista_camara.png` en el mismo directorio donde coloques este documento Markdown.
 
