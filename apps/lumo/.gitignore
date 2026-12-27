@@ -1,0 +1,5 @@
+node_modules
+dist
+*.apk
+# lámina original (8 MB); la versión ligera está en docs/pantallas/todas.webp
+Lumo-pantallas.png
