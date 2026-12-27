@@ -1,0 +1,72 @@
+# Node & package managers
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# Builds & caches
+dist/
+build/
+web-build/
+.cache/
+coverage/
+.turbo/
+.parcel-cache/
+tmp/
+
+# Expo / React Native
+.expo/
+.expo-shared/
+*.expo*
+
+# Editors & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Env files (si los usas)
+.env
+.env.*.local
+# Ignora node_modules
+node_modules/
+
+# Ignora archivos de Expo
+.expo/
+.expo-shared/
+
+# Ignora archivos de build
+dist/
+build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Ignora archivos de debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Ignora archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Ignora archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignora variables de entorno
+.env
+.env.local
+.env.production
+
+# Ignora logs
+*.log
+logs/
