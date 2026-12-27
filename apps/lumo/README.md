@@ -17,14 +17,132 @@ App para pagar los servicios de la casa: luz, agua, gas, internet, predio, celul
 
 ## Contenido
 
+- [Qué puedes hacer](#qué-puedes-hacer)
+- [Cómo funciona](#cómo-funciona): [mapa](#mapa-de-la-app), [pagos](#cómo-se-hace-un-pago), [recibos](#vida-de-un-recibo), [escáner](#agregar-un-servicio-con-el-escáner), [avisos](#cómo-se-programan-los-avisos)
 - [Pantallas](#pantallas)
-- [Reglas de la app](#reglas-de-la-app)
 - [Correr el proyecto](#correr-el-proyecto)
 - [Android](#android)
 - [Cómo está hecho](#cómo-está-hecho)
 - [Base de datos](#base-de-datos)
 - [Pruebas](#pruebas)
 - [Qué es simulado y qué falta](#qué-es-simulado-y-qué-falta)
+
+## Qué puedes hacer
+
+| | |
+| --- | --- |
+| **Pagar** | Uno o varios recibos en un solo cargo, a mano o en automático |
+| **Entender tu consumo** | Luz, agua y gas por recibo y por día, con alertas cuando sube |
+| **Cuidar el gasto** | Presupuesto del mes y gastos divididos con otras personas |
+| **Organizar varias casas** | Cada propiedad por separado o todas juntas |
+| **Agregar servicios** | Escribiendo la cuenta o escaneando el código de barras |
+| **Adaptarla a ti** | Tema claro u oscuro y tres tamaños de letra |
+
+## Cómo funciona
+
+### Mapa de la app
+
+Las rutas principales:
+
+```mermaid
+flowchart TD
+  B[Bienvenida] --> R[Crear cuenta]
+  B --> E[Iniciar sesión]
+  E --> O[Recuperar acceso]
+  R --> C[Código SMS]
+  C --> I
+  E --> I([Inicio])
+  I --> RE[Recibos]
+  I --> CO[Consumo]
+  I --> SE[Apartado del servicio]
+  I --> AG[Agregar servicio]
+  I --> AV[Avisos]
+  I --> PE[Perfil]
+  RE --> DE[Detalle del recibo]
+  SE --> DE
+  AG --> DE
+  DE --> DI[Dividir recibo]
+  DE --> PA[Confirmar pago]
+  RE --> PA
+  PA --> CM[Comprobante]
+```
+
+### Cómo se hace un pago
+
+Un pago se completa o no se cobra nada. No hay cobros a medias.
+
+```mermaid
+flowchart TD
+  A[Eliges recibos y método] --> B{¿Los recibos siguen<br>pendientes?}
+  B -- No --> X1[Avisa que uno<br>ya está pagado]
+  B -- Sí --> D{¿El banco responde<br>y acepta?}
+  D -- No --> X3[Rechazado<br>o sin conexión]
+  X3 -. Intentar de nuevo .-> A
+  D -- Sí --> F{¿Alcanza<br>el saldo?}
+  F -- No --> X4[Saldo insuficiente]
+  F -- Sí --> G[Un solo cargo<br>por el total]
+  G --> H[Todos los recibos<br>quedan pagados]
+  H --> K([Comprobante con folio])
+```
+
+La respuesta del banco es simulada: en Perfil se elige si el siguiente pago sale bien, se rechaza o se queda sin red.
+
+**Pago automático.** Al abrir la app se pagan los recibos que vencen mañana o antes, si su servicio lo tiene activado. Se usa el método principal. Si un pago falla, los demás continúan.
+
+### Vida de un recibo
+
+```mermaid
+stateDiagram-v2
+  [*] --> Pendiente: llega el recibo
+  Pendiente --> Pendiente: el pago falla
+  Pendiente --> Vencido: pasa la fecha
+  Vencido --> Pagado: se paga
+  Pendiente --> Pagado: se paga
+  Pagado --> [*]
+```
+
+Un recibo vencido se puede pagar igual que uno pendiente; la app no agrega recargos.
+
+- **Predio:** mientras está pendiente se puede cambiar entre un bimestre y el año completo, que junta 6 bimestres con 10% de descuento.
+- **Recibo dividido:** se reparte entre hasta 10 personas. Los centavos que sobran quedan en tu parte. Si cambia el total del predio, se vuelve a repartir por igual.
+- **Presupuesto:** suma lo pagado en el mes y lo que vence ese mes o ya venció.
+
+### Agregar un servicio con el escáner
+
+```mermaid
+flowchart TD
+  A[Cámara o foto] --> B{¿Qué leyó?}
+  B -- Nada --> A
+  B -- "Otro tipo de código" --> C[Avisa que no es<br>un código de recibo]
+  C --> A
+  B -- "De 8 a 14 dígitos" --> D[Llena el número de cuenta]
+  B -- "Más de 14 dígitos" --> E[Muestra el código y pide<br>escribir la cuenta]
+  D --> F[Eliges el tipo<br>y la propiedad]
+  E --> F
+  F --> G{¿La cuenta es válida<br>y no está repetida?}
+  G -- No --> F
+  G -- Sí --> H([Servicio agregado<br>con su primer recibo])
+```
+
+La imagen se lee en el teléfono y no se guarda.
+
+### Cómo se programan los avisos
+
+Cada vez que cambia un recibo, un servicio o una preferencia, la app borra los avisos programados y los vuelve a calcular.
+
+```mermaid
+flowchart TD
+  A[Cambia algo<br>en la app] --> B[Calcula los avisos]
+  B --> C[Vencimientos<br>próximos 45 días]
+  B --> D[Consumo alto<br>próximos 7 días]
+  C --> E[A la hora elegida:<br>un día antes y el mismo día]
+  D --> F[A las 8 de la noche]
+  E --> G[(Notificaciones<br>de Android)]
+  F --> G
+  G --> H([Al tocarla, abre<br>el recibo o el servicio])
+```
+
+El consumo es alto cuando supera el promedio de los últimos 30 días por el porcentaje elegido: 15, 25 o 40%. Si el recibo se paga en automático, no se avisa un día antes.
 
 ## Pantallas
 
@@ -119,7 +237,7 @@ Compara los últimos recibos de luz, agua y gas. El calendario muestra el consum
 
 ### Agregar un servicio
 
-Se elige el tipo y se escribe el número de cuenta, o se escanea el código de barras con la cámara o desde una foto. La imagen se lee en el teléfono y no se guarda.
+Se elige el tipo y se escribe el número de cuenta, o se escanea el código de barras con la cámara o desde una foto.
 
 <table><tr>
 <td align="center" width="33%"><img src="docs/pantallas/elegir-tipo.webp" width="200" alt="Elegir el tipo"><br><sub>Elegir el tipo</sub></td>
@@ -154,21 +272,13 @@ El perfil guarda los métodos de pago y el pago automático de cada servicio. La
 <td align="center" width="33%"><img src="docs/pantallas/oscuro-agua.webp" width="200" alt="Agua"><br><sub>Agua</sub></td>
 </tr></table>
 
-## Reglas de la app
-
-- El dinero se maneja en centavos enteros para evitar errores de redondeo.
-- Al pagar varios recibos se pagan todos o ninguno. Un recibo pagado no se puede volver a cobrar.
-- Si no alcanza el saldo, el banco rechaza o se pierde la conexión, no se cobra nada.
-- El pago automático paga un día antes del vencimiento con el método principal. La app lo revisa al abrirse.
-- El predio anual junta 6 bimestres con 10% de descuento. Si el recibo estaba dividido, las partes se reparten otra vez.
-- El presupuesto suma lo pagado en el mes y lo que vence ese mes o ya venció.
-- El número de cuenta tiene entre 8 y 14 dígitos y no se puede repetir en el mismo tipo de servicio.
-
 ## Correr el proyecto
 
 Necesitas [Node.js](https://nodejs.org) en una versión reciente.
 
 ```bash
+git clone -c core.longpaths=true https://github.com/IKERD11/proyectos.git
+cd proyectos/apps/lumo
 npm install
 npm run dev      # http://localhost:5199
 npm run build    # versión para publicar, en dist/
@@ -193,14 +303,35 @@ npm run android  # deja el APK en android/app/build/outputs/apk/debug/
 
 React 19, React Router y Vite. Capacitor para Android, ZXing para leer códigos de barras y Lucide para los iconos.
 
+Las reglas están separadas de las pantallas. Por eso se pueden probar solas y son las mismas en el navegador y en Android.
+
 ```mermaid
-flowchart LR
-  P[Pantallas<br>pages, services, extras, auth] --> C[ctx.jsx<br>estado de la app]
-  C --> S[store.js<br>reglas y pagos]
-  C --> L[(Almacenamiento<br>del dispositivo)]
-  C --> A[avisos.js<br>qué avisar y cuándo]
-  A --> N[native.js<br>funciones de Android]
+flowchart TD
+  subgraph UI [Lo que se ve]
+    P[Pantallas<br>auth, pages, services, extras]
+    U[Piezas y dibujos<br>ui, arte, styles]
+  end
+  subgraph EST [Estado]
+    C[ctx.jsx]
+  end
+  subgraph REG [Reglas]
+    S[store.js<br>recibos, pagos, consumo]
+    A[avisos.js<br>qué avisar y cuándo]
+  end
+  subgraph DIS [Dispositivo]
+    L[(Almacenamiento local)]
+    N[native.js<br>notificaciones, compartir, guardar]
+  end
+  U --- P
+  P <--> C
+  C --> S
+  C --> A
+  A --> S
+  C <--> L
+  C --> N
 ```
+
+El diagrama muestra el camino principal; las pantallas también consultan las reglas directamente. El dinero se maneja en centavos enteros para evitar errores de redondeo.
 
 | Archivo | Contenido |
 | --- | --- |
@@ -237,9 +368,63 @@ erDiagram
   metodos_pago ||--o{ cobros : paga
   cobros ||--|{ pagos : cubre
   recibos ||--o| pagos : "se paga con"
+  usuarios {
+    uuid id PK
+    text correo UK
+    int presupuesto
+  }
+  servicios {
+    uuid id PK
+    text tipo FK
+    text cuenta
+    bool pago_automatico
+  }
+  recibos {
+    uuid id PK
+    date vence
+    int total "centavos"
+    text estado
+  }
+  metodos_pago {
+    uuid id PK
+    text ultimos4
+    bigint saldo "simulado"
+  }
+  cobros {
+    uuid id PK
+    int total "centavos"
+    text clave UK "evita cobros dobles"
+  }
+  pagos {
+    text folio PK
+    uuid recibo_id UK
+  }
 ```
 
-El diagrama muestra las tablas principales. Las reglas de pago también están en la base: todo o nada, sin cobros dobles y sin mezclar datos de dos usuarios. La instalación y el uso están en [db/README.md](db/README.md).
+El diagrama muestra las tablas y columnas principales.
+
+### Cómo sería un pago con servidor
+
+El servidor **todavía no existe**; este es el flujo para el que están hechos los scripts. Cada intento lleva una clave única. Si se pierde la conexión y la app repite el intento, la base devuelve el cobro que ya existía.
+
+```mermaid
+sequenceDiagram
+  participant A as App
+  participant S as Servidor
+  participant B as Base de datos
+  A->>S: Pagar recibos (clave única)
+  S->>B: lumo.pagar(...)
+  B->>B: Revisa dueño, estado y saldo
+  B->>B: Descuenta y marca los recibos
+  B-->>S: Cobro
+  S--xA: Se pierde la conexión
+  A->>S: Repite con la misma clave
+  S->>B: lumo.pagar(...)
+  B-->>S: El mismo cobro, sin cobrar otra vez
+  S-->>A: Comprobante
+```
+
+La instalación, las funciones y los permisos están en [db/README.md](db/README.md).
 
 ## Pruebas
 
