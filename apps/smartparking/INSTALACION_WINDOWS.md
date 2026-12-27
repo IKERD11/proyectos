@@ -64,7 +64,7 @@
 
 2. **Navega a la carpeta del proyecto:**
    ```powershell
-   cd "c:\Users\ikdop\OneDrive\Desktop\Hackaton\SmartParking"
+   cd proyectos/apps/smartparking
    ```
 
 3. **Instala las dependencias:**
