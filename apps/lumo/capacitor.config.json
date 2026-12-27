@@ -1,0 +1,17 @@
+{
+  "appId": "com.lumo.pagos",
+  "appName": "Lumo",
+  "webDir": "dist",
+  "backgroundColor": "#0b1533",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValue": "cover",
+      "style": "DARK"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_aviso",
+      "iconColor": "#2A7FC4"
+    }
+  }
+}
